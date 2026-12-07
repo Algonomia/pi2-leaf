@@ -1,0 +1,13 @@
+# Build context: the repository root. Only what the engine's build reads is sent.
+*
+!detention-matrix/build-tools/
+!detention-matrix/src/
+!detention-matrix/package.json
+!detention-matrix/*.js
+!detention-matrix/*.d.ts
+!pi2-2024-engine/
+!submodules/ts-shared/
+**/node_modules
+**/dist
+**/build
+**/*.tsbuildinfo

@@ -1,0 +1,54 @@
+{
+    "name": "@algonomia/pi2-2024-engine",
+    "version": "1.0.0",
+    "author": "Algonomia - Brice GUILLAUME",
+    "description": "Pillar 2 computation for the 2024 rules: GloBE Information Return (GIR) and Belgian QDMTT. Frozen: changes that alter results go to a later engine.",
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "sideEffects": [
+        "./dist/local/index.js",
+        "./dist/wasm/index.js"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/local/index.d.ts",
+            "default": "./dist/local/index.js"
+        },
+        "./wasm": {
+            "types": "./dist/wasm/types/wasm.d.ts",
+            "default": "./dist/wasm/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "build:deps": "npm --prefix ../submodules/ts-shared ci && npm --prefix ../submodules/ts-shared run build && npm --prefix ../detention-matrix run build:cuda",
+        "build:local": "sh build-tools/docker-dist.sh local",
+        "build:wasm": "sh build-tools/docker-dist.sh wasm",
+        "build:_local": "sh build-tools/build-local.sh",
+        "build:_wasm": "sh build-tools/build-wasm.sh",
+        "typecheck": "tsc -p tsconfig.json",
+        "test": "vitest run",
+        "test:golden": "vitest run --config vitest.golden.config.ts",
+        "test:golden:coverage": "vitest run --config vitest.golden.config.ts --coverage.enabled"
+    },
+    "dependencies": {
+        "@algonomia/detention-matrix": "file:../detention-matrix",
+        "@algonomia/ts-shared": "file:../submodules/ts-shared",
+        "elementary-circuits-directed-graph": "1.3.1",
+        "i18n-iso-countries": "7.14.0",
+        "mathjs": "15.2.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.4",
+        "@vitest/coverage-v8": "^5.1.1",
+        "esbuild": "^0.28.2",
+        "typescript": "~6.0.3",
+        "vitest": "^5.0.3"
+    }
+}

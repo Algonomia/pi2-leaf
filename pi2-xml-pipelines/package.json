@@ -1,0 +1,71 @@
+{
+    "name": "@algonomia/pi2-xml-pipelines",
+    "version": "1.0.0",
+    "author": "Algonomia - Youssef BALMA",
+    "license": "AGPL-3.0-only",
+    "description": "Pillar Two XML pipelines: generation from the source XML, XSD and Schematron checks, national submissions, audit projection.",
+    "keywords": [
+        "XML",
+        "XSD",
+        "SCHEMATRON",
+        "XSLT",
+        "PILLAR2",
+        "GIR",
+        "QDMTT",
+        "NODE",
+        "BROWSER"
+    ],
+    "type": "module",
+    "main": "./dist/node/index.js",
+    "module": "./dist/node/index.js",
+    "types": "./dist/types/src/index.d.ts",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/types/src/index.d.ts",
+            "browser": "./dist/browser/index.js",
+            "node": "./dist/node/index.js",
+            "default": "./dist/node/index.js"
+        },
+        "./browser": {
+            "types": "./dist/types/src/index.d.ts",
+            "default": "./dist/browser/index.js"
+        },
+        "./node": {
+            "types": "./dist/types/src/index.d.ts",
+            "default": "./dist/node/index.js"
+        }
+    },
+    "scripts": {
+        "postinstall": "npm run submodule",
+        "submodule": "npm run submodule:init && npm run submodule:xml-core && sh build-tools/docker-dist.sh assets",
+        "submodule:init": "run() { if [ -f .submodule-frozen ]; then echo \"../submodules/xml-core frozen (.submodule-frozen): checkout left as-is, run 'npm run submodule:unfreeze' to restore\"; elif ! command -v git >/dev/null; then echo \"git unavailable: ../submodules/xml-core left as checked out\"; else git submodule sync --recursive -- ../submodules/xml-core && git submodule update --init --recursive -- ../submodules/xml-core; fi;}; run",
+        "submodule:freeze": "run() { touch .submodule-frozen; echo \"../submodules/xml-core frozen: npm install no longer resets the submodule checkout\";}; run",
+        "submodule:unfreeze": "run() { rm -f .submodule-frozen; echo \"../submodules/xml-core unfrozen: npm install resets the submodule checkout to the committed commit again\";}; run",
+        "submodule:xml-core": "npm --prefix ../submodules/xml-core ci --omit=dev --ignore-scripts --no-audit --no-fund && npm --prefix ../submodules/xml-core run build:all",
+        "build:assets": "xml-core compile-schematrons && xml-core compile-stylesheets",
+        "build:types": "rm -rf dist/types && tsc -p tsconfig.types.json",
+        "build:_browser": "webpack-cli --config webpack.browser.cjs",
+        "build:_node": "webpack-cli --config webpack.node.cjs",
+        "build:browser": "sh build-tools/docker-dist.sh browser",
+        "build:node": "sh build-tools/docker-dist.sh node",
+        "build:all": "sh build-tools/docker-dist.sh all",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "test": "npm run build:assets && vitest run",
+        "audit:deps": "npm audit --production"
+    },
+    "dependencies": {
+        "@algonomia/xml-core": "file:../submodules/xml-core"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.4",
+        "fast-xml-builder": "^1.3.1",
+        "ts-loader": "^9.6.2",
+        "typescript": "~6.0.3",
+        "vitest": "^5.0.3",
+        "webpack": "^5.111.1",
+        "webpack-cli": "^7.2.3",
+        "webpack-merge": "^6.0.1"
+    },
+    "private": true
+}

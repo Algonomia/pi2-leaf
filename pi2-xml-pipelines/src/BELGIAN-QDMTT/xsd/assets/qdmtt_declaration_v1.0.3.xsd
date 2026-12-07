@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:qdmtt="urn:oecd:ties:qdmtt:v1"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:iso="urn:oecd:ties:isoqdmtttypes:v1"
+	vc:minVersion="1.1" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning"
+	targetNamespace="urn:oecd:ties:qdmtt:v1"
+	elementFormDefault="qualified"
+	attributeFormDefault="unqualified"
+	version="1.0.3">
+	<xsd:import namespace="urn:oecd:ties:isoqdmtttypes:v1" schemaLocation="isoqdmtttypes_v1.xsd" />
+
+	<xsd:element name="Declaration_Pillar2">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="MessageSpec" type="qdmtt:MessageSpec_Type" />
+				<xsd:element name="QdmttBody" type="qdmtt:qdmttBody_Type" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:complexType name="MessageSpec_Type">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">Information in the message header identifies the QDMTT declaration.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="MessageType" type="qdmtt:MessageType_EnumType" />
+			<xsd:element name="Warning" type="qdmtt:StringMin1Max4000_Type" minOccurs="0" />
+			<xsd:element name="Contact" type="qdmtt:StringMin1Max4000_Type" minOccurs="0" />
+			<xsd:element name="MessageRefId" type="qdmtt:MessageRefId_Type" />
+			<xsd:element name="CorrMessageRefId" type="qdmtt:MessageRefId_Type" minOccurs="0" /> 
+			<xsd:element name="MessageTypeIndic" type="qdmtt:MessageTypeIndic_EnumType" />
+			<xsd:element name="ReportingPeriod" type="xsd:date" />
+			<xsd:element name="Timestamp" type="xsd:dateTime" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="qdmttBody_Type">
+		<xsd:sequence>
+			<xsd:element name="Identification" type="qdmtt:Identification_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="GroupStructure" type="qdmtt:GroupStructure_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="SubGroup" type="qdmtt:SubGroup_Type" minOccurs="1" maxOccurs="unbounded" />
+			<xsd:element name="Prepayments" type="qdmtt:Prepayments_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="ComputationModule" type="qdmtt:ComputationModule_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="PointOfContact" type="qdmtt:PointOfContact_Type" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Identification_Type">
+		<xsd:sequence>
+			<xsd:element name="TaxLiableBeEntities" minOccurs="1" maxOccurs="unbounded" >
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TaxLiableBeEntitiesTin" type="qdmtt:BeTin_Type" />
+						<xsd:element name="TaxLiableBeEntitiesName" type="qdmtt:StringMin1Max256_Type" />
+						<xsd:element name="TaxLiableBeEntitiesPermanentEstablishment" type="xsd:boolean" />
+						<xsd:element name="TaxLiableBeEntitiesDisWithoutLiqTin" type="qdmtt:BeTin_Type" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="EntityBe">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="EntityBeName" type="qdmtt:StringMin1Max256_Type" />
+						<xsd:element name="EntityBeTin" type="qdmtt:BeTin_Type" />
+						<xsd:element name="EntityBeAddress" type="qdmtt:AddressFix_Type" />
+						<xsd:element name="EntityBeBankInformation" type="qdmtt:BankInformation_Type" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="MneGroup">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="MneGroupName" type="qdmtt:StringMin1Max256_Type" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="MnePillar2IdentificationNumber" type="qdmtt:BeTin_Type" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="MneStartFiscalYear" type="qdmtt:StartDate" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="MneEndFiscalYear" type="xsd:date" minOccurs="1" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="CFS" type="qdmtt:CfsCurrency_Type" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="GroupStructure_Type">
+		<xsd:sequence>
+			<xsd:element name="Upe" minOccurs="1" maxOccurs="unbounded">
+				<xsd:complexType> 
+					<xsd:sequence>
+						<xsd:element name="Jurisdiction" type="iso:CountryCode_Type" />
+						<xsd:element name="Name" type="qdmtt:StringMin1Max256_Type" />
+						<xsd:element name="Tin" type="qdmtt:TIN_Type" />
+						<xsd:element name="TinBe" type="qdmtt:BeTin_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="GlobeStatus" type="qdmtt:GlobeStatusUpe_EnumType" minOccurs="1" maxOccurs="unbounded" />
+						<xsd:element name="ExcludedEntity" type="qdmtt:ExcludedEntityTypeUpe_EnumType" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="Art4Paragraph6Jurisdiction" type="iso:CountryCode_Type" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="EntitiesBe" minOccurs="0" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Jurisdiction" type="iso:CountryCode_Type" fixed="BE" />
+						<xsd:element name="Name" type="qdmtt:StringMin1Max256_Type" />
+						<xsd:element name="Tin" type="qdmtt:BeTin_Type" />
+						<xsd:element name="TinMainEntityJurisdiction" type="qdmtt:TIN_Type" minOccurs="0" maxOccurs="1"/>
+						<xsd:element name="GlobeStatus" type="qdmtt:GlobeStatus_EnumType" minOccurs="1" maxOccurs="unbounded" />
+						<xsd:element name="SubGroup" type="qdmtt:TIN_Type" />
+						<xsd:element name="Ownership" minOccurs="1" maxOccurs="unbounded">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="Type" type="qdmtt:OwnershipType_EnumType" />
+										<xsd:element name="Tin" type="qdmtt:TIN_Type" />
+										<xsd:element name="OwnershipInterest" type="qdmtt:percentage" >
+											<xsd:annotation>
+												<xsd:documentation>1 represents 100%, while 0 represent 0%</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="ExcludedEntitiesBe" minOccurs="0" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+							<xsd:element name="Jurisdiction" type="iso:CountryCode_Type" fixed="BE" />
+							<xsd:element name="Name" type="qdmtt:StringMin1Max256_Type" />
+							<xsd:element name="Tin" type="qdmtt:BeTin_Type" />
+							<xsd:element name="TinMainEntityJurisdiction" type="qdmtt:TIN_Type" minOccurs="0" maxOccurs="1" />
+							<xsd:element name="ExcludedEntityType" type="qdmtt:ExcludedEntityType_EnumType" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="SubGroup_Type">
+		<xsd:sequence>
+			<xsd:element name="SubGroupIdentification" type="qdmtt:SubGroupIdentification_Type" />			
+			<xsd:element name="SafeHarbours" type="qdmtt:SafeHarbours_Type" minOccurs="0"  />
+			<xsd:element name="Elections" type="qdmtt:Elections_Type" minOccurs="0" />
+			<xsd:element name="Calculation" type="qdmtt:Calculation_Type" />			
+		</xsd:sequence>
+	</xsd:complexType>
+			
+	<xsd:complexType name="SafeHarbours_Type">
+		<xsd:sequence>
+			<xsd:element name="JurisdictionExceptions" minOccurs="0">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="JurisdictionSafeHarbourElection" type="qdmtt:SafeHarbour_EnumType" minOccurs="0" />
+						<xsd:element name="DeMinimisElection" type="xsd:boolean" minOccurs="0"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Elections_Type">
+		<xsd:sequence>
+			<xsd:element name="JurisdictionalElections" minOccurs="0" maxOccurs="1">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="JurisdictionAnnualElections" type="qdmtt:JurisdictionAnnualElections_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="JurisdictionFiveYearElections" type="qdmtt:JurisdictionFiveYearElections_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="JurisdictionOtherElections" type="qdmtt:JurisdictionOtherElections_Type" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="EntityElections" minOccurs="0" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Entity" type="qdmtt:TIN_Type" />
+						<xsd:element name="EntityAnnualElections" type="qdmtt:EntityAnnualElections_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="EntityFiveYearElections" type="qdmtt:EntityFiveYearElections_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="EntityOtherElections" type="qdmtt:EntityOtherElections_Type" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Calculation_Type">
+		<xsd:sequence>
+			<xsd:element name="CalculationQdmttRate" minOccurs="0">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="FANIL" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="NetGlobeIncome" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="IncomeTaxExpense" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="AdjustedCoveredTax" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="Art19Paragraph1.3.4.5MinusBEWHT" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="AdjustedCoveredTaxQdmtt" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="EtrQdmtt" type="qdmtt:percentage2" minOccurs="0" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="CalculationQdmttAmount">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TopUpTaxPercentageQdmtt" type="qdmtt:percentage2" minOccurs="0" />
+						<xsd:element name="SubstanceExclusion" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="ExcessProfits" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="AdditionalTopUpTax" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="QdmttSubGroup" type="qdmtt:Amount" />
+						<xsd:element name="QdmttSubGroup_Euro" type="qdmtt:Amount" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="AdjustedCoveredTaxQdmttDetail" minOccurs="0">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Art19Paragraph1" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="Art19Paragraph3" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="Art19Paragraph4" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="Art19Paragraph5" type="qdmtt:Amount" minOccurs="0" />
+						<xsd:element name="BeWithholdingTax" type="qdmtt:Amount" minOccurs="0" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Prepayments_Type">
+		<xsd:sequence>
+			<xsd:element name="Pillar2Prepayments" minOccurs="0" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TinNumberPayingEntity" type="qdmtt:BeTin_Type" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="PrepaymentBankInformation" type="qdmtt:BankInformation_Type" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="PrepaymentQ1" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="PrepaymentQ2" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="PrepaymentQ3" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="PrepaymentQ4" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="DecreaseApplicable" type="xsd:boolean"/>
+			<xsd:element name="CorpTaxPrepayments" minOccurs="0" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="SurplusTinNumberPayingEntity" type="qdmtt:BeTin_Type" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="ApplicableCorpTaxPrepaymentQ1" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="ApplicableCorpTaxPrepaymentQ2" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="ApplicableCorpTaxPrepaymentQ3" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="ApplicableCorpTaxPrepaymentQ4" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>	
+			</xsd:element>	
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ComputationModule_Type">
+		<xsd:sequence>
+			<xsd:element name="QdmttSubGroups"  >
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="QdmttSubgroup" type="qdmtt:QdmttSubgroup_Type" minOccurs="1" maxOccurs="unbounded" />
+						<xsd:element name="TotalQdmttSubGroups" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="InsufficientPrepaymentIncrease">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="GrossInsufPrepayIncr" type="qdmtt:Amount" />
+						<xsd:element name="Pillar2PrepaymentQ1" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="Pillar2PrepaymentQ2" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="Pillar2PrepaymentQ3" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="Pillar2PrepaymentQ4" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="CorpTaxPrepaymentQ1" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="CorpTaxPrepaymentQ2" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="CorpTaxPrepaymentQ3" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="CorpTaxPrepaymentQ4" type="qdmtt:Pillar2PrepaymentQ_Type" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="NetInsufPrepayIncr" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="FinalQdmttComp">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TotalQdmttSubGroupsInclNetInsufPrepayIncr" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+						<xsd:element name="TotalPillar2Prepayments" type="qdmtt:Amount" minOccurs="0" maxOccurs="1" />
+						<xsd:element name="FinalQdmttPayableReceivable" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="PointOfContact_Type">
+		<xsd:sequence>
+			<xsd:element name="ContactFirstName" type="qdmtt:StringMin1Max256_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ContactLastName" type="qdmtt:StringMin1Max256_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ContactFunction" type="qdmtt:StringMin1Max256_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ContactAddress" type="qdmtt:AddressFix_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ContactPhoneNumber" type="qdmtt:PhoneNumber_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ContactEmailAddress" type="qdmtt:EmailAddress_Type" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	
+	<xsd:complexType name="SubGroupIdentification_Type">
+		<xsd:sequence>
+			<xsd:element name="JurisdictionSubGroup" type="iso:CountryCode_Type" fixed="BE" />
+			<xsd:element name="TypeSubgroup" type="qdmtt:TypeofSubGroup_EnumType" minOccurs="1" maxOccurs="unbounded" />
+			<xsd:element name="IdSubgroup" type="qdmtt:TIN_Type" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<!-- Reusable ComplexTypes -->
+
+	<xsd:complexType name="AddressFix_Type">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">Structure of the address for a party broken down into
+				its logical parts, recommended for easy matching. The 'Street',
+				'BuildingIdentifier', 'PostCode', 'City' and 'CountryCode' elements are the required
+				sub-elements. All the sub-elements are simple text - data type 'string'.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="Street" type="qdmtt:StringMin1Max200_Type" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The street.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="BuildingIdentifier" type="qdmtt:StringMin1Max200_Type" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The identifier of the building on the street, typically a number.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="SuiteIdentifier" type="qdmtt:StringMin1Max200_Type" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The identifier of an office or similar part of a building.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="FloorIdentifier" type="qdmtt:StringMin1Max200_Type" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The identifier of a floor within a building.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="DistrictName" type="qdmtt:StringMin1Max200_Type" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The name of the district of the address.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="POB" type="qdmtt:StringMin1Max200_Type" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The post office box.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PostCode" type="qdmtt:StringMin1Max200_Type" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The post code of the address, which must be provided.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="City" type="qdmtt:StringMin1Max200_Type" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>The city of the address.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="CountrySubentity" type="qdmtt:StringMin1Max200_Type" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>A geographic area of the country larger than district or
+						city, for example a county, a department, a Land, a canton, etc.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="CountryCode" type="iso:CountryCode_Type" minOccurs="1" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>This data element provides the country code associated with
+						the entity's (or person's) address.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="PhoneNumber_Type">
+		<xsd:sequence>
+			<xsd:element name="CountryCode" type="iso:CountryPhoneCode_Type" />
+			<xsd:element name="PhoneNumber">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:pattern value="\d{1,14}" />
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="JurisdictionAnnualElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art13Paragraph3" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art20Paragraph1" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art23Paragraph1" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art16Paragraph2" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="JurisdictionFiveYearElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art13Paragraph7" type="qdmtt:ChoicesBooleanExtended_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art13Paragraph1" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art13Paragraph2" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art13Paragraph4" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="JurisdictionOtherElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art18Paragraph1" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="EntityAnnualElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art62Slash2" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art13Paragraph6" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art17Paragraph1.b.Annual" type="xsd:boolean" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="EntityFiveYearElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art6Indent2" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art3No49Indent2" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art13Paragraph5" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art45Paragraph2" type="qdmtt:ChoicesBooleanArt45P2_Type" minOccurs="0" maxOccurs="unbounded" />
+			<xsd:element name="Art46" type="qdmtt:ChoicesBooleanArt46_Type" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="EntityOtherElections_Type">
+		<xsd:sequence>
+			<xsd:element name="Art18Paragraph6" type="qdmtt:ChoicesBoolean_Type" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="Art38Paragraph4" type="qdmtt:Art38Paragraph4_Type" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>	
+
+	<xsd:complexType name="BankInformation_Type">
+		<xsd:sequence>
+			<xsd:element name="BankInformationIban" type="qdmtt:Iban_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="BankInformationBic" type="qdmtt:Bic_Type" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Pillar2PrepaymentQ_Type">
+		<xsd:sequence>
+			<xsd:element name="BaseAmount" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="CalculatedAmount" type="qdmtt:Amount" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="CfsCurrency_Type">
+		<xsd:choice>
+			<!-- Case 1: Bank information changed (IBAN & BIC required) -->
+			<xsd:element name="CfsCurrencyEuro" >
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="CfsCurrency" type="iso:currCode_Type" fixed="EUR" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<!-- Case 2: Bank information NOT changed (IBAN & BIC not allowed) -->
+			<xsd:element name="CfsCurrencyNotEuro" >
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="CfsCurrency" type="iso:currCode_Type" />
+						<xsd:element name="CfsExchangeRate" type="qdmtt:DecimalMaxSixPlaces"  />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:choice>
+	</xsd:complexType>
+						
+	<xsd:complexType name="ChoicesBoolean_Type">
+		<xsd:sequence>
+			<xsd:element name="Status" type="xsd:boolean" />
+			<xsd:sequence minOccurs="0" >
+				<xsd:element name="ElectionYear" type="xsd:date" />
+				<xsd:element name="RevocationYear" type="xsd:date" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ChoicesBooleanArt45P2_Type">
+		<xsd:sequence>
+			<xsd:element name="Status" type="xsd:boolean" />
+			<xsd:sequence minOccurs="0" >
+				<xsd:element name="ElectionYear" type="xsd:date" />
+				<xsd:element name="RevocationYear" type="xsd:date" minOccurs="0"/>
+				<xsd:element name="CeOwnerTin" type="qdmtt:TIN_Type" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="ChoicesBooleanArt46_Type">
+		<xsd:sequence>
+			<xsd:element name="Status" type="xsd:boolean" />
+			<xsd:sequence>
+				<xsd:element name="ElectionYear" type="xsd:date" />
+				<xsd:element name="RevocationYear" type="xsd:date" minOccurs="0"/>
+				<xsd:element name="InvestmentEntityTin" type="qdmtt:TIN_Type" />
+				<xsd:element name="ActualDeemedDist" type="qdmtt:Amount" />
+				<xsd:element name="LocalCreditableTaxGross" type="qdmtt:Amount" />
+				<xsd:element name="ShareOfUndistNetGlobeInc" type="qdmtt:percentage" />
+			</xsd:sequence>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="ChoicesBooleanExtended_Type">
+		<xsd:sequence>
+			<xsd:element name="Status" type="xsd:boolean" />
+			<xsd:sequence>
+				<xsd:element name="ElectionYear" type="xsd:date" />
+				<xsd:element name="RevocationYear" type="xsd:date" minOccurs="0" />
+				<xsd:element name="IncludedEquityInvestmentGainLoss" type="qdmtt:Amount" />
+				<xsd:element name="QualOwnerIntentBalance" type="qdmtt:Amount" />
+				<xsd:element name="Additions" type="qdmtt:Amount" />
+				<xsd:element name="Reductions" type="qdmtt:Amount" />
+				<xsd:element name="OutstandingBalance" type="qdmtt:Amount" />
+			</xsd:sequence>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="Art38Paragraph4_Type">
+		<xsd:sequence>
+			<xsd:element name="FYTriggerEvent" type="xsd:date"/>
+			<xsd:element name="Inclusion">
+				<xsd:complexType>
+					<xsd:choice>
+						<xsd:element name="Art38Paragraph4.c.i" type="xsd:boolean"/>
+						<xsd:element name="Art38Paragraph4.c.ii" type="xsd:boolean"/>
+					</xsd:choice>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<!-- Reusable SimpleTypes -->
+
+	<xsd:simpleType name="EmailAddress_Type">
+		<xsd:restriction base="qdmtt:StringMin1Max200_Type">
+			<xsd:pattern value="\S+@\S+" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+
+	<xsd:simpleType name="MessageRefId_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines messageRefId of the message. The MessageRefId should have the following format: 
+						<!-- <TIN of the MNE Group (10digits)>-<ReportingTaxyear(4digits)>-<Date (YYYYMMDDHHMM)> --></xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="qdmtt:StringMin1Max28_Type">
+			<xsd:pattern value="[0-9]{10}-[0-9]{4}-[0-9]{12}" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="StartDate">
+		<xsd:restriction base="xsd:date">
+			<xsd:minInclusive value="2023-12-31" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Iban_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines the format of an IBAN.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="[A-Z]{2}\d{2}[A-Z0-9]{11,30}" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Bic_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines a string with minimum length 1 and maximum length of 8.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="([a-zA-Z0-9]{8}|[a-zA-Z0-9]{11})" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="StringMin1Max28_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines a string with minimum length 1 and maximum length of 28.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:minLength value="1" />
+			<xsd:maxLength value="28" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="StringMin1Max200_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines a string with minimum length 1 and maximum length of 170.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:minLength value="1" />
+			<xsd:maxLength value="200" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="StringMin1Max256_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines a string with minimum length 1 and maximum length of 170.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:minLength value="1" />
+			<xsd:maxLength value="256" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="StringMin1Max4000_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines a string with minimum length 1 and maximum length of 170.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:minLength value="1" />
+			<xsd:maxLength value="4000" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<!-- GlobeStatus Types -->
+	<xsd:simpleType name="GlobeStatusUpe_EnumType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR301">
+				<xsd:annotation>
+					<xsd:documentation>Constituent Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR302">
+				<xsd:annotation>
+					<xsd:documentation>Flow-Through Entity - Tax Transparent</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR303">
+				<xsd:annotation>
+					<xsd:documentation>Flow-Through Entity - Reverse Hybrid</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR304">
+				<xsd:annotation>
+					<xsd:documentation>Hybrid Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR306">
+				<xsd:annotation>
+					<xsd:documentation>Main Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR310">
+				<xsd:annotation>
+					<xsd:documentation>Investment Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR311">
+				<xsd:annotation>
+					<xsd:documentation>Insurance Investment Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR316">
+				<xsd:annotation>
+					<xsd:documentation>Excluded Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="GlobeStatus_EnumType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR301">
+				<xsd:annotation>
+					<xsd:documentation>Constituent Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR302">
+				<xsd:annotation>
+					<xsd:documentation>Flow-Through Entity - Tax Transparent</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR303">
+				<xsd:annotation>
+					<xsd:documentation>Flow-Through Entity - Reverse Hybrid</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR304">
+				<xsd:annotation>
+					<xsd:documentation>Hybrid Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR305">
+				<xsd:annotation>
+					<xsd:documentation>Permanent Establishment</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR306">
+				<xsd:annotation>
+					<xsd:documentation>Main Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR307">
+				<xsd:annotation>
+					<xsd:documentation>Minority-Owned Parent Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR308">
+				<xsd:annotation>
+					<xsd:documentation>Minority-Owned Subsidiary</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR309">
+				<xsd:annotation>
+					<xsd:documentation>Minority-Owned Constituent Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR310">
+				<xsd:annotation>
+					<xsd:documentation>Investment Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR311">
+				<xsd:annotation>
+					<xsd:documentation>Insurance Investment Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR312">
+				<xsd:annotation>
+					<xsd:documentation>Securitisation Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR313">
+				<xsd:annotation>
+					<xsd:documentation>Joint Venture</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR314">
+				<xsd:annotation>
+					<xsd:documentation>Joint Venture Subsidiary</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>			
+			<xsd:enumeration value="GIR315">
+				<xsd:annotation>
+					<xsd:documentation>Non-Material Constituent Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="ExcludedEntityTypeUpe_EnumType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR601">
+				<xsd:annotation>
+					<xsd:documentation>Governmental Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR602">
+				<xsd:annotation>
+					<xsd:documentation>International Organisation</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR603">
+				<xsd:annotation>
+					<xsd:documentation>Non-profit Organisation</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR604">
+				<xsd:annotation>
+					<xsd:documentation>Pension Fund</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR605">
+				<xsd:annotation>
+					<xsd:documentation>Investment Fund that is the UPE</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR606">
+				<xsd:annotation>
+					<xsd:documentation>Real Estate Investment Vehicle that is the UPE</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="ExcludedEntityType_EnumType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR1001">
+				<xsd:annotation>
+					<xsd:documentation>Governmental Entity</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1002">
+				<xsd:annotation>
+					<xsd:documentation>International Organisation</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1003">
+				<xsd:annotation>
+					<xsd:documentation>Non-profit Organisation</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1004">
+				<xsd:annotation>
+					<xsd:documentation>Pension Fund</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1005">
+				<xsd:annotation>
+					<xsd:documentation>Investment Fund that is an UPE</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1006">
+				<xsd:annotation>
+					<xsd:documentation>Real Estate Investment Vehicle that is an UPE</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1007">
+				<xsd:annotation>
+					<xsd:documentation>Entity owned by Excluded Entities under Article 1.5.2(a)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1008">
+				<xsd:annotation>
+					<xsd:documentation>Entity owned by Excluded Entities under Article 1.5.2(b)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>	
+
+	<xsd:simpleType name="TypeofSubGroup_EnumType">
+		<xsd:annotation>
+		<xsd:documentation xml:lang="en">Type of SubGroup</xsd:documentation> 
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR1601">
+				<xsd:annotation>
+					<xsd:documentation>Constituent Entities</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1602">
+				<xsd:annotation>
+					<xsd:documentation>Minority-Owned Subgroup</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1603">
+				<xsd:annotation>
+					<xsd:documentation>Standalone MOCEs</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1604">
+				<xsd:annotation>
+					<xsd:documentation>Investment Entities</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1605">
+				<xsd:annotation>
+					<xsd:documentation>JV Group</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1607">
+				<xsd:annotation>
+					<xsd:documentation>Transitional CbCR Safe Harbour-Constituent Entities</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1608">
+				<xsd:annotation>
+					<xsd:documentation>Transitional CbCR Safe Harbour- JV Group (specify which JV Group)</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="SafeHarbour_EnumType">
+		<xsd:annotation>
+		<xsd:documentation xml:lang="en">Summary - SafeHarbour</xsd:documentation> 
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR1203">
+				<xsd:annotation>
+					<xsd:documentation>Transitional CbCR Safe Harbour – De minimis test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1204">
+				<xsd:annotation>
+					<xsd:documentation>Transitional CbCR Safe Harbour – ETR test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1205">
+				<xsd:annotation>
+					<xsd:documentation>Transitional CbCR Safe Harbour - Routine profit test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1207">
+				<xsd:annotation>
+					<xsd:documentation>Permanent Safe Harbour – De minimis test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1208">
+				<xsd:annotation>
+					<xsd:documentation>Permanent Safe Harbour – ETR test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR1209">
+				<xsd:annotation>
+					<xsd:documentation>Permanent Safe Harbour – Routine profit test</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="OwnershipType_EnumType">
+		<xsd:annotation>
+		<xsd:documentation xml:lang="en">Ownership Type</xsd:documentation> 
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="GIR801">
+				<xsd:annotation>
+					<xsd:documentation>Ultimate Parent Entity</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR802">
+				<xsd:annotation>
+					<xsd:documentation>Constituent Entities</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR803">
+				<xsd:annotation>
+					<xsd:documentation>Joint Ventures</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR804">
+				<xsd:annotation>
+					<xsd:documentation>JV Subsidiaries</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR805">
+				<xsd:annotation>
+					<xsd:documentation>Excluded Entities (aggregate)</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="GIR806">
+				<xsd:annotation>
+					<xsd:documentation>Non-Group members (aggregate)</xsd:documentation> 
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="percentage">
+		<xsd:restriction base="xsd:decimal">
+			<xsd:minInclusive value="0" />
+			<xsd:maxInclusive value="1" />
+			<xsd:fractionDigits value="4" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="percentage2">
+		<xsd:restriction base="xsd:decimal">
+			<xsd:minInclusive value="0" />
+			<xsd:maxInclusive value="1" />
+			<xsd:fractionDigits value="6" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="DecimalMaxSixPlaces">
+		<xsd:restriction base="xsd:decimal">
+			<xsd:fractionDigits value="6" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="Amount">
+		<xsd:restriction base="xsd:decimal">
+			<xsd:fractionDigits value="2" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="MessageTypeIndic_EnumType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">The MessageTypeIndic defines the type of message sent</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="QDMTT101">
+				<xsd:annotation>
+					<xsd:documentation>The QDMTT declaration contains new information</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="MessageType_EnumType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">Message type defines the type of Tax declaration</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="QDMTT" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<!-- TIN -->
+
+	<xsd:simpleType name="BeTin_Type">
+		<xsd:annotation>
+			<xsd:documentation>Defines TIN number of the Belgian company. Consists of 10 digits.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="\d{10}" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:complexType name="TIN_Type">
+		<xsd:simpleContent>
+			<xsd:extension base="qdmtt:StringMin1Max200_Type">
+				<xsd:attribute name="issuedBy" type="iso:CountryCode_Type" use="optional" />
+				<xsd:attribute name="unknown" type="xsd:boolean" use="optional" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	
+	<xsd:complexType name="QdmttSubgroup_Type">
+		<xsd:sequence>
+			<xsd:element name="IdSubGroup" type="qdmtt:TIN_Type" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="QdmttSubGroup_Euro" type="qdmtt:Amount" />
+		</xsd:sequence>
+	</xsd:complexType>
+	
+</xsd:schema>

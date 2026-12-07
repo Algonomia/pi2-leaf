@@ -1,0 +1,12 @@
+# Build context: this folder. Only what the build reads is sent.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.types.json
+!webpack.browser.cjs
+!webpack.node.cjs
+!src/
+src/**/*.sch.xsl
+src/**/*.sef.json
+src/**/*.rules.json

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Declaration_Pillar2 xmlns="urn:oecd:ties:qdmtt:v1">
+  <MessageSpec>
+    <MessageType>QDMTT</MessageType>
+    <MessageRefId>1234567890-2024-202506301015</MessageRefId>
+    <MessageTypeIndic>QDMTT101</MessageTypeIndic>
+    <ReportingPeriod>2024-12-31</ReportingPeriod>
+    <Timestamp>2025-06-30T10:15:00Z</Timestamp>
+  </MessageSpec>
+  <QdmttBody>
+    <Identification>
+      <TaxLiableBeEntities>
+        <TaxLiableBeEntitiesTin>0123456749</TaxLiableBeEntitiesTin>
+        <TaxLiableBeEntitiesName>Helvara Belgium SRL</TaxLiableBeEntitiesName>
+        <TaxLiableBeEntitiesPermanentEstablishment>false</TaxLiableBeEntitiesPermanentEstablishment>
+      </TaxLiableBeEntities>
+      <TaxLiableBeEntities>
+        <TaxLiableBeEntitiesTin>0234567851</TaxLiableBeEntitiesTin>
+        <TaxLiableBeEntitiesName>Helvara Logistics BV</TaxLiableBeEntitiesName>
+        <TaxLiableBeEntitiesPermanentEstablishment>false</TaxLiableBeEntitiesPermanentEstablishment>
+      </TaxLiableBeEntities>
+      <EntityBe>
+        <EntityBeName>Helvara Belgium SRL</EntityBeName>
+        <EntityBeTin>0123456749</EntityBeTin>
+        <EntityBeAddress>
+          <Street>Rue de la Loi</Street>
+          <BuildingIdentifier>16</BuildingIdentifier>
+          <PostCode>1000</PostCode>
+          <City>Bruxelles</City>
+          <CountryCode>BE</CountryCode>
+        </EntityBeAddress>
+        <EntityBeBankInformation>
+          <BankInformationIban>BE68539007547034</BankInformationIban>
+          <BankInformationBic>GEBABEBB</BankInformationBic>
+        </EntityBeBankInformation>
+      </EntityBe>
+      <MneGroup>
+        <MneGroupName>Helvara Group</MneGroupName>
+        <MnePillar2IdentificationNumber>1234567890</MnePillar2IdentificationNumber>
+        <MneStartFiscalYear>2024-01-01</MneStartFiscalYear>
+        <MneEndFiscalYear>2024-12-31</MneEndFiscalYear>
+      </MneGroup>
+      <CFS>
+        <CfsCurrencyEuro>
+          <CfsCurrency>EUR</CfsCurrency>
+        </CfsCurrencyEuro>
+      </CFS>
+    </Identification>
+    <GroupStructure>
+      <Upe>
+        <Jurisdiction>FR</Jurisdiction>
+        <Name>Helvara Holding SA</Name>
+        <Tin issuedBy="FR">123456789</Tin>
+        <TinBe>0987654321</TinBe>
+        <GlobeStatus>GIR301</GlobeStatus>
+      </Upe>
+      <EntitiesBe>
+        <Jurisdiction>BE</Jurisdiction>
+        <Name>Helvara Belgium SRL</Name>
+        <Tin>0123456749</Tin>
+        <GlobeStatus>GIR307</GlobeStatus>
+        <SubGroup issuedBy="BE">0123456749</SubGroup>
+        <Ownership>
+          <Type>GIR801</Type>
+          <Tin issuedBy="FR">123456789</Tin>
+          <OwnershipInterest>1.0000</OwnershipInterest>
+        </Ownership>
+      </EntitiesBe>
+      <EntitiesBe>
+        <Jurisdiction>BE</Jurisdiction>
+        <Name>Helvara Logistics BV</Name>
+        <Tin>0234567851</Tin>
+        <GlobeStatus>GIR307</GlobeStatus>
+        <SubGroup issuedBy="BE">0123456749</SubGroup>
+        <Ownership>
+          <Type>GIR801</Type>
+          <Tin issuedBy="BE">0123456749</Tin>
+          <OwnershipInterest>0.8500</OwnershipInterest>
+        </Ownership>
+      </EntitiesBe>
+    </GroupStructure>
+    <SubGroup>
+      <SubGroupIdentification>
+        <JurisdictionSubGroup>BE</JurisdictionSubGroup>
+        <TypeSubgroup>GIR1601</TypeSubgroup>
+        <IdSubgroup issuedBy="BE">0123456749</IdSubgroup>
+      </SubGroupIdentification>
+      <Elections>
+        <JurisdictionalElections>
+          <JurisdictionAnnualElections>
+            <Art13Paragraph3>true</Art13Paragraph3>
+            <Art23Paragraph1>false</Art23Paragraph1>
+          </JurisdictionAnnualElections>
+          <JurisdictionFiveYearElections>
+            <Art13Paragraph1>
+              <Status>true</Status>
+              <ElectionYear>2024-01-01</ElectionYear>
+            </Art13Paragraph1>
+          </JurisdictionFiveYearElections>
+        </JurisdictionalElections>
+      </Elections>
+      <Calculation>
+        <CalculationQdmttRate>
+          <FANIL>2500000.00</FANIL>
+          <NetGlobeIncome>2400000.00</NetGlobeIncome>
+          <IncomeTaxExpense>250000.00</IncomeTaxExpense>
+          <AdjustedCoveredTax>240000.00</AdjustedCoveredTax>
+          <AdjustedCoveredTaxQdmtt>240000.00</AdjustedCoveredTaxQdmtt>
+          <EtrQdmtt>0.100000</EtrQdmtt>
+        </CalculationQdmttRate>
+        <CalculationQdmttAmount>
+          <TopUpTaxPercentageQdmtt>0.050000</TopUpTaxPercentageQdmtt>
+          <SubstanceExclusion>300000.00</SubstanceExclusion>
+          <ExcessProfits>2100000.00</ExcessProfits>
+          <AdditionalTopUpTax>0.00</AdditionalTopUpTax>
+          <QdmttSubGroup>105000.00</QdmttSubGroup>
+          <QdmttSubGroup_Euro>105000.00</QdmttSubGroup_Euro>
+        </CalculationQdmttAmount>
+        <AdjustedCoveredTaxQdmttDetail>
+          <BeWithholdingTax>0.00</BeWithholdingTax>
+        </AdjustedCoveredTaxQdmttDetail>
+      </Calculation>
+    </SubGroup>
+    <Prepayments>
+      <Pillar2Prepayments>
+        <TinNumberPayingEntity>0123456749</TinNumberPayingEntity>
+        <PrepaymentBankInformation>
+          <BankInformationIban>BE68539007547034</BankInformationIban>
+          <BankInformationBic>GEBABEBB</BankInformationBic>
+        </PrepaymentBankInformation>
+        <PrepaymentQ1>20000.00</PrepaymentQ1>
+        <PrepaymentQ2>20000.00</PrepaymentQ2>
+        <PrepaymentQ3>20000.00</PrepaymentQ3>
+        <PrepaymentQ4>20000.00</PrepaymentQ4>
+      </Pillar2Prepayments>
+      <DecreaseApplicable>false</DecreaseApplicable>
+    </Prepayments>
+    <ComputationModule>
+      <QdmttSubGroups>
+        <QdmttSubgroup>
+          <IdSubGroup issuedBy="BE">0123456749</IdSubGroup>
+          <QdmttSubGroup_Euro>105000.00</QdmttSubGroup_Euro>
+        </QdmttSubgroup>
+        <TotalQdmttSubGroups>105000.00</TotalQdmttSubGroups>
+      </QdmttSubGroups>
+      <InsufficientPrepaymentIncrease>
+        <GrossInsufPrepayIncr>0.00</GrossInsufPrepayIncr>
+        <Pillar2PrepaymentQ1>
+          <BaseAmount>20000.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </Pillar2PrepaymentQ1>
+        <Pillar2PrepaymentQ2>
+          <BaseAmount>20000.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </Pillar2PrepaymentQ2>
+        <Pillar2PrepaymentQ3>
+          <BaseAmount>20000.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </Pillar2PrepaymentQ3>
+        <Pillar2PrepaymentQ4>
+          <BaseAmount>20000.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </Pillar2PrepaymentQ4>
+        <CorpTaxPrepaymentQ1>
+          <BaseAmount>0.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </CorpTaxPrepaymentQ1>
+        <CorpTaxPrepaymentQ2>
+          <BaseAmount>0.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </CorpTaxPrepaymentQ2>
+        <CorpTaxPrepaymentQ3>
+          <BaseAmount>0.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </CorpTaxPrepaymentQ3>
+        <CorpTaxPrepaymentQ4>
+          <BaseAmount>0.00</BaseAmount>
+          <CalculatedAmount>0.00</CalculatedAmount>
+        </CorpTaxPrepaymentQ4>
+        <NetInsufPrepayIncr>0.00</NetInsufPrepayIncr>
+      </InsufficientPrepaymentIncrease>
+      <FinalQdmttComp>
+        <TotalQdmttSubGroupsInclNetInsufPrepayIncr>105000.00</TotalQdmttSubGroupsInclNetInsufPrepayIncr>
+        <TotalPillar2Prepayments>80000.00</TotalPillar2Prepayments>
+        <FinalQdmttPayableReceivable>25000.00</FinalQdmttPayableReceivable>
+      </FinalQdmttComp>
+    </ComputationModule>
+    <PointOfContact>
+      <ContactFirstName>Lena</ContactFirstName>
+      <ContactLastName>Peeters</ContactLastName>
+      <ContactFunction>Tax manager</ContactFunction>
+      <ContactAddress>
+        <Street>Rue de la Loi</Street>
+        <BuildingIdentifier>16</BuildingIdentifier>
+        <PostCode>1000</PostCode>
+        <City>Bruxelles</City>
+        <CountryCode>BE</CountryCode>
+      </ContactAddress>
+      <ContactPhoneNumber>
+        <CountryCode>32</CountryCode>
+        <PhoneNumber>22223344</PhoneNumber>
+      </ContactPhoneNumber>
+      <ContactEmailAddress>lena.peeters@helvara.example</ContactEmailAddress>
+    </PointOfContact>
+  </QdmttBody>
+</Declaration_Pillar2>

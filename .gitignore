@@ -1,6 +1,22 @@
-node_modules
-dist
-package-lock.json
-.idea
-coverage
-cmake-build-debug
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log

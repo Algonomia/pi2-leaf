@@ -1,0 +1,10 @@
+# Generated assets
+/src/**/*.sch.xsl
+/src/**/*.sef.json
+/src/**/*.rules.json
+
+# npm run submodule:freeze
+.submodule-frozen
+
+# Local Claude workspace
+.claude/

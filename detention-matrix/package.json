@@ -1,0 +1,41 @@
+{
+    "name": "@algonomia/detention-matrix",
+    "version": "1.0.0",
+    "author": "Algonomia - Brice GUILLAUME",
+    "description": "Detention matrix D = diag(M)⁻¹·M·A with M = (I − A)⁻¹: CUDA binary (GPU, or CPU when no GPU is present) and an experimental WebAssembly build.",
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        "./native": {
+            "types": "./native.d.ts",
+            "default": "./native.js"
+        },
+        "./wasm": {
+            "types": "./wasm.d.ts",
+            "default": "./wasm.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "native.js",
+        "native.d.ts",
+        "wasm.js",
+        "wasm.d.ts"
+    ],
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "build:cuda": "sh build-tools/docker-dist.sh cuda",
+        "build:wasm": "sh build-tools/docker-dist.sh wasm",
+        "build:_cuda": "sh build-tools/build-cuda.sh",
+        "build:_wasm": "sh build-tools/build-wasm.sh",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.6",
+        "vitest": "^5.1.1"
+    }
+}

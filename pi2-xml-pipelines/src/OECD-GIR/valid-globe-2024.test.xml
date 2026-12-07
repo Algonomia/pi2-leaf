@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOBE_OECD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="urn:oecd:ties:globe:v2"
+            xsi:schemaLocation="urn:oecd:ties:globe:v2 GLOBEXML_v1.0.xsd"
+            version="1.0">
+
+    <MessageSpec>
+        <TransmittingCountry>AU</TransmittingCountry>
+        <ReceivingCountry>AU</ReceivingCountry>
+        <MessageType>GIR</MessageType>
+        <MessageRefId>AU2024AU1234567890</MessageRefId>
+        <MessageTypeIndic>GIR101</MessageTypeIndic>
+        <ReportingPeriod>2024-01-01</ReportingPeriod>
+        <Timestamp>2024-04-07T14:30:00Z</Timestamp>
+    </MessageSpec>
+
+    <GLOBEBody>
+        <FilingInfo>
+            <DocSpec>
+                <DocTypeIndic>OECD1</DocTypeIndic>
+                <DocRefId>AU2024-00001</DocRefId>
+            </DocSpec>
+            <Period>
+                <Start>2024-01-01</Start>
+                <End>2024-12-31</End>
+            </Period>
+            <FilingCE>
+                <ResCountryCode>AU</ResCountryCode>
+                <Role>GIR401</Role>
+                <TIN issuedBy="AU" unknown="false" TypeOfTIN="GIR3001">123456789</TIN>
+            </FilingCE>
+        </FilingInfo>
+
+        <GeneralSection>
+            <CorporateStructure>
+                <UPE>
+                    <OtherUPE>
+                        <ID>
+                            <TIN issuedBy="AU" unknown="false" TypeOfTIN="GIR3001">123456789</TIN>
+                            <ResCountryCode>AU</ResCountryCode>
+                            <GloBEStatus>GIR301</GloBEStatus>
+                            <Rules>GIR201</Rules>
+                        </ID>
+                    </OtherUPE>
+                </UPE>
+                <CE>
+                    <ID>
+                        <TIN issuedBy="AU" unknown="false" TypeOfTIN="GIR3001">987654321</TIN>
+                        <ResCountryCode>AU</ResCountryCode>
+                        <GloBEStatus>GIR302</GloBEStatus>
+                        <Rules>GIR201</Rules>
+                    </ID>
+                </CE>
+            </CorporateStructure>
+        </GeneralSection>
+
+        <Summary>
+            <DocSpec>
+                <DocTypeIndic>OECD1</DocTypeIndic>
+                <DocRefId>AU2024-00002</DocRefId>
+            </DocSpec>
+            <Jurisdiction>
+                <JurisdictionName>AU</JurisdictionName>
+                <JurWithTaxingRights>AU</JurWithTaxingRights>
+            </Jurisdiction>
+        </Summary>
+
+        <JurisdictionSection>
+            <Jurisdiction>AU</Jurisdiction>
+            <GLOBETax>
+                <ETR>
+                    <ETRStatus>
+                        <ETRComputation>
+                            <OverallComputation>
+                                <ETRRate>0.15</ETRRate>
+                                <NetGlobeIncome>
+                                    <Total>1000000</Total>
+                                    <AdjustedFANIL>1000000</AdjustedFANIL>
+                                </NetGlobeIncome>
+                                <AdjustedCoveredTax>
+                                    <Total>150000</Total>
+                                </AdjustedCoveredTax>
+                                <TopUpTaxPercentage>0</TopUpTaxPercentage>
+                                <ExcessProfits>0</ExcessProfits>
+                                <TopUpTax>0</TopUpTax>
+                            </OverallComputation>
+                        </ETRComputation>
+                    </ETRStatus>
+                </ETR>
+            </GLOBETax>
+        </JurisdictionSection>
+    </GLOBEBody>
+</GLOBE_OECD>
